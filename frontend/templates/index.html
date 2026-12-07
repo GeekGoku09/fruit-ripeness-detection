@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f8f3">
+    <title>Orchard Eye · Fruit ripeness</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Orchard Eye home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" role="img">
+              <path d="M22 15c-1-6 2-10 8-11-1 5-3 9-8 11Z" fill="currentColor"/>
+              <path d="M22 17C8 8 3 19 7 29c3 8 10 12 15 9 6 4 14-1 16-10 2-9-4-17-16-11Z" fill="currentColor"/>
+              <path d="M22 17v20" fill="none" stroke="#f4f8f3" stroke-linecap="round" stroke-width="2"/>
+            </svg>
+          </span>
+          <span>orchard<span class="brand-light">eye</span></span>
+        </a>
+        <div class="model-status" id="model-status" data-state="checking">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="model-status-text">Checking model</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="eyebrow-rule"></span> Fruit quality, at a glance</p>
+            <h1 id="page-title">Know when it’s<br><em>ready to enjoy.</em></h1>
+            <p class="intro-text">Add a clear photo of one fruit. Orchard Eye will estimate its type and ripeness stage.</p>
+          </div>
+          <div class="fruit-stamp" aria-hidden="true">
+            <div class="stamp-ring"></div>
+            <span class="stamp-fruit apple">🍎</span>
+            <span class="stamp-fruit banana">🍌</span>
+            <span class="stamp-fruit tomato">🍅</span>
+            <span class="stamp-leaf"></span>
+            <span class="stamp-caption">GOOD<br>FOOD<br>STARTS<br>HERE</span>
+          </div>
+        </section>
+
+        <section class="workbench" aria-label="Fruit image analysis">
+          <div class="upload-column">
+            <div class="section-heading">
+              <div>
+                <p class="step-label">Your photo</p>
+                <h2>Bring a fruit into focus</h2>
+              </div>
+              <span class="image-limit">JPG · PNG · WEBP</span>
+            </div>
+            <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" hidden>
+            <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Choose or drop a fruit image">
+              <div class="drop-empty" id="drop-empty">
+                <div class="upload-icon" aria-hidden="true">
+                  <svg viewBox="0 0 48 48">
+                    <path d="M24 31V8m0 0-8 8m8-8 8 8M9 28v10a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                  </svg>
+                </div>
+                <strong>Drop your fruit photo here</strong>
+                <span>or <button id="browse-button" class="text-button" type="button">browse files</button></span>
+                <small>One fruit in good light works best</small>
+              </div>
+              <img id="image-preview" alt="Selected fruit preview" hidden>
+              <button id="remove-image" class="remove-image" type="button" aria-label="Remove selected image" hidden>×</button>
+            </div>
+            <div class="upload-footer">
+              <p><span class="tip-icon" aria-hidden="true">✳</span> Keep the fruit centered and fill most of the frame.</p>
+              <button id="analyze-button" class="analyze-button" type="button" disabled>
+                <span>Analyze photo</span><span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="result-column" aria-live="polite" aria-atomic="true">
+            <div class="result-top">
+              <div>
+                <p class="step-label">The readout</p>
+                <h2 id="result-title">Your result</h2>
+              </div>
+              <span class="readout-mark" aria-hidden="true">OE</span>
+            </div>
+            <div id="result-body" class="result-body">
+              <div class="result-empty">
+                <div class="fruit-outline" aria-hidden="true">
+                  <svg viewBox="0 0 120 120">
+                    <path d="M61 35c-2-11 3-20 14-23-1 10-6 18-14 23Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                    <path d="M61 42c-22-14-39-1-36 22 2 18 13 35 27 35 5 0 9-3 12-3 4 0 7 3 12 3 15 0 25-20 26-36 1-22-16-34-41-21Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                    <path d="M61 43v52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+                    <path d="M72 22c7-8 15-8 21-6-4 7-12 10-21 6Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                  </svg>
+                </div>
+                <p>A fresh perspective<br>is one photo away.</p>
+              </div>
+            </div>
+            <div class="result-footnote"><span class="footnote-dot"></span><span>Confidence is a model estimate, not a food-safety check.</span></div>
+          </aside>
+        </section>
+
+        <section class="stage-guide" aria-label="Ripeness stages">
+          <div class="guide-intro">
+            <span class="guide-leaf" aria-hidden="true">✳</span>
+            <div><h2>Three stages, one clear read.</h2><p>Look for the overall pattern, not just one spot.</p></div>
+          </div>
+          <div class="stage-list">
+            <div class="stage-item"><span class="stage-swatch unripe"></span><div><strong>Unripe</strong><small>Still firm or green</small></div></div>
+            <div class="stage-item"><span class="stage-swatch ripe"></span><div><strong>Ripe</strong><small>Ready to enjoy</small></div></div>
+            <div class="stage-item"><span class="stage-swatch overripe"></span><div><strong>Overripe</strong><small>Past its best</small></div></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>ORCHARD EYE <span class="footer-separator">/</span> A SMALL TOOL FOR BETTER TIMING</span>
+        <span>Image processing happens locally on this app.</span>
+      </footer>
+    </div>
+  </body>
+</html>
